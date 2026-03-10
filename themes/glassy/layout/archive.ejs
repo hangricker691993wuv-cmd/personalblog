@@ -1,0 +1,257 @@
+<div class="archive-container">
+    <div class="glassy-card archive-header">
+        <h2 class="section-title">📚 文章</h2>
+        <p>浏览我的所有文章和博客帖子</p>
+    </div>
+
+    <div class="archive-layout">
+        <!-- Sidebar for Categories and Tags -->
+        <aside class="archive-sidebar">
+            <div class="glassy-card sidebar-section">
+                <h3>分类</h3>
+                <ul class="categories-list">
+                    <% if (site.categories.length > 0) { %>
+                        <% site.categories.each(function(category) { %>
+                            <li class="category-item">
+                                <a href="<%- url_for(category.path) %>" class="category-link" title="<%- category.posts.map(function(post) { return post.title; }).join(', ') %>">
+                                    <%- category.name %>
+                                    <ul class="subcategory-list">
+                                        <% category.posts.each(function(post) { %>
+                                            <li><a href="<%- url_for(post.path) %>"><%- post.title %></a></li>
+                                        <% }) %>
+                                    </ul>
+                                </a>
+                            </li>
+                        <% }) %>
+                    <% } else { %>
+                        <li class="category-item">
+                            <span class="category-link">暂无分类</span>
+                        </li>
+                    <% } %>
+                </ul>
+            </div>
+
+            <div class="glassy-card sidebar-section">
+                <h3>标签</h3>
+                <div class="tag-cloud"><% if (site.tags.length > 0) { %><% site.tags.each(function(tag) { %><a href="<%- url_for(tag.path) %>"><span class="tag"><%- tag.name %> (<%- tag.length %>)</span></a><% }) %><% } else { %><p>暂无标签</p><% } %></div>
+            </div>
+        </aside>
+
+        <!-- Main Articles List -->
+        <div class="archive-main">
+            <div class="glassy-card articles-section">
+                <% if (page.tag) { %>
+                    <h3 class="section-subtitle">标签: <%- page.tag %></h3>
+                    <% if (page.posts.length > 0) { %>
+                        <div class="articles-by-year">
+                            <% var currentYear = ''; %>
+                            <% page.posts.each(function(post) { %>
+                                <% var postYear = date(post.date, 'YYYY'); %>
+                                <% if (postYear !== currentYear) { %>
+                                    <% currentYear = postYear; %>
+                                    <h3 class="year-heading"><%- currentYear %></h3>
+                                <% } %>
+                                <article class="post-card">
+                                    <h2 class="post-title">
+                                        <a href="<%- url_for(post.path) %>"><%- post.title %></a>
+                                    </h2>
+                                    <div class="post-meta">
+                                        <span class="post-date"><%- date(post.date, 'YYYY-MM-DD') %></span>
+                                        <% if (post.categories.length > 0) { %>
+                                            <span class="post-categories">
+                                                <% post.categories.each(function(category, i) { %>
+                                                    <a href="<%- url_for(category.path) %>"><%- category.name %></a><% if (i < post.categories.length - 1) { %>, <% } %>
+                                                <% }) %>
+                                            </span>
+                                        <% } %>
+                                    </div>
+                                    <% if (post.excerpt) { %>
+                                    <div class="post-excerpt">
+                                        <%- post.excerpt %>
+                                    </div>
+                                    <% } %>
+                                    <% if (post.tags.length > 0) { %>
+                                        <div class="post-tags">
+                                            <% post.tags.each(function(tag) { %>
+                                                <a href="<%- url_for(tag.path) %>"><span class="tag-badge small"><%- tag.name %></span></a>
+                                            <% }) %>
+                                        </div>
+                                    <% } %>
+                                </article>
+                            <% }) %>
+                        </div>
+                    <% } else { %>
+                        <div class="no-posts">
+                            <p>暂无文章，敬请期待！</p>
+                        </div>
+                    <% } %>
+                <% } else if (page.category) { %>
+                    <h3 class="section-subtitle">分类: <%- page.category %></h3>
+                    <% if (page.posts.length > 0) { %>
+                        <div class="articles-by-year">
+                            <% var currentYear = ''; %>
+                            <% page.posts.each(function(post) { %>
+                                <% var postYear = date(post.date, 'YYYY'); %>
+                                <% if (postYear !== currentYear) { %>
+                                    <% currentYear = postYear; %>
+                                    <h3 class="year-heading"><%- currentYear %></h3>
+                                <% } %>
+                                <article class="post-card">
+                                    <h2 class="post-title">
+                                        <a href="<%- url_for(post.path) %>"><%- post.title %></a>
+                                    </h2>
+                                    <div class="post-meta">
+                                        <span class="post-date"><%- date(post.date, 'YYYY-MM-DD') %></span>
+                                        <% if (post.categories.length > 0) { %>
+                                            <span class="post-categories">
+                                                <% post.categories.each(function(category, i) { %>
+                                                    <a href="<%- url_for(category.path) %>"><%- category.name %></a><% if (i < post.categories.length - 1) { %>, <% } %>
+                                                <% }) %>
+                                            </span>
+                                        <% } %>
+                                    </div>
+                                    <% if (post.excerpt) { %>
+                                    <div class="post-excerpt">
+                                        <%- post.excerpt %>
+                                    </div>
+                                    <% } %>
+                                    <% if (post.tags.length > 0) { %>
+                                        <div class="post-tags">
+                                            <% post.tags.each(function(tag) { %>
+                                                <a href="<%- url_for(tag.path) %>"><span class="tag-badge small"><%- tag.name %></span></a>
+                                            <% }) %>
+                                        </div>
+                                    <% } %>
+                                </article>
+                            <% }) %>
+                        </div>
+                    <% } else { %>
+                        <div class="no-posts">
+                            <p>暂无文章，敬请期待！</p>
+                        </div>
+                    <% } %>
+                <% } else { %>
+                    <% if (site.posts.length > 0) { %>
+                        <div class="articles-by-year">
+                            <% var currentYear = ''; %>
+                            <% site.posts.each(function(post) { %>
+                                <% if (post.title !== 'Hello World') { %>
+                                    <% var postYear = date(post.date, 'YYYY'); %>
+                                    <% if (postYear !== currentYear) { %>
+                                        <% currentYear = postYear; %>
+                                        <h3 class="year-heading"><%- currentYear %></h3>
+                                    <% } %>
+                                    <article class="post-card">
+                                        <h2 class="post-title">
+                                            <a href="<%- url_for(post.path) %>"><%- post.title %></a>
+                                        </h2>
+                                        <div class="post-meta">
+                                            <span class="post-date"><%- date(post.date, 'YYYY-MM-DD') %></span>
+                                            <% if (post.categories.length > 0) { %>
+                                                <span class="post-categories">
+                                                    <% post.categories.each(function(category, i) { %>
+                                                        <a href="<%- url_for(category.path) %>"><%- category.name %></a><% if (i < post.categories.length - 1) { %>, <% } %>
+                                                    <% }) %>
+                                                </span>
+                                            <% } %>
+                                        </div>
+                                        <div class="post-excerpt">
+                                            <%- post.excerpt || 'No excerpt available' %>
+                                        </div>
+                                        <% if (post.tags.length > 0) { %>
+                                            <div class="post-tags">
+                                                <% post.tags.each(function(tag) { %>
+                                                    <a href="<%- url_for(tag.path) %>"><span class="tag-badge small"><%- tag.name %></span></a>
+                                                <% }) %>
+                                            </div>
+                                        <% } %>
+                                    </article>
+                                <% } %>
+                            <% }) %>
+                        </div>
+                    <% } else { %>
+                        <div class="no-posts">
+                            <p>暂无文章，敬请期待！</p>
+                        </div>
+                    <% } %>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+<style>
+/* 分类导航样式 */
+.categories-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.category-item {
+  margin-bottom: 10px;
+}
+
+.category-link {
+  display: block;
+  color: var(--text-main);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.category-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--accent);
+  transform: translateX(5px);
+}
+
+.subcategory-list {
+  list-style: none;
+  padding: 0;
+  margin: 5px 0 10px 20px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.category-item:hover .subcategory-list {
+  max-height: 200px;
+}
+
+.subcategory-list li {
+  margin-bottom: 5px;
+}
+
+.subcategory-list a {
+  display: block;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.subcategory-list a:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+.section-subtitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 30px;
+  text-align: center;
+  background: linear-gradient(90deg, #7b8de6, #00e5ff, #7b8de6);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s ease-in-out infinite;
+}
+</style>
+</div>

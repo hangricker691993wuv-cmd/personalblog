@@ -1,0 +1,8 @@
+# Theme Config
+menu:
+  主页: /
+  文章: /archives
+  随笔: /essays
+  友链: /friends
+  留言: /message
+  关于: /about

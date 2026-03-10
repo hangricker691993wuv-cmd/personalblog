@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="<%- config.language || 'en' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><% if (page.title) { %><%- page.title %> | <% } %><%- config.title %></title>
+  
+  <!-- Custom CSS -->
+  <%- css('css/style') %>
+</head>
+<body>
+  <!-- Full Screen Background Image -->
+  <div id="bg-image"></div>
+  
+  <!-- Canvas for Particle Effect -->
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="glassy-container">
+    <nav class="glassy-nav">
+      <a href="<%- url_for('/') %>" class="nav-brand"><%- config.title %></a>
+      <div class="nav-links">
+        <% for (let i in theme.menu) { %>
+          <a href="<%- url_for(theme.menu[i]) %>"><%- i %></a>
+        <% } %>
+      </div>
+    </nav>
+    
+    <main class="content-area">
+      <%- body %>
+    </main>
+  </div>
+  
+  <!-- Custom JS -->
+  <%- js('js/main') %>
+</body>
+</html>

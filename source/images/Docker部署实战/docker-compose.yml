@@ -1,0 +1,115 @@
+# 注意：version 字段已过时，可删除，这里保留仅为兼容
+version: '3.8'
+
+services:
+  # ========== Java 后端 ==========
+  java-app:
+    build: ./java
+    container_name: java-app
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DB_HOST=mysql-db
+      - DB_PASSWORD=123456  
+      - REDIS_HOST=redis-cache
+      - REDIS_PASSWORD=123456  
+      - PYTHON_AGENT_URL=http://python-app:5000
+    volumes:
+      # 1. 头像目录
+      - ./uploads/avatar:/usr/local/avatar
+      
+      # 2. 商品图片目录  
+      - ./uploads/product:/usr/local/productAvatar
+      
+         # 3. 文件上传目录 - 直接挂载uploadFile目录
+      - ./uploads/uploadFile:/uploads/uploadFile
+
+    depends_on:
+      mysql-db:
+        condition: service_healthy  # 等待 MySQL 健康检查通过
+      redis-cache:
+        condition: service_healthy  # 等待 Redis 健康检查通过
+      python-app:
+        condition: service_started  # Python 只需启动即可
+    # 临时修改：禁用自动重启，方便抓日志（问题解决后改回 unless-stopped）
+    restart: "no"  
+    # 修复缩进：healthcheck 属于 java-app 的子节点，缩进 2 个空格
+    healthcheck:
+      # 替换：测试 8080 端口是否可访问（代替不存在的 /actuator/health）
+      test: ["CMD", "nc", "-z", "localhost", "8080"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  # ========== MySQL 数据库 ==========
+  mysql-db:
+    image: mysql:9.5.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: b2b_electronic_commerce_system
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/conf.d:/etc/mysql/conf.d
+    restart: unless-stopped
+    # 关键新增：MySQL 健康检查，确保数据库就绪
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p123456"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # ========== Redis 缓存 ==========
+  redis-cache:
+    image: redis:8.4.0
+    container_name: redis-cache
+    command: redis-server --requirepass 123456  
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    # 关键新增：Redis 健康检查，确保缓存就绪
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "123456", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  # ========== Python 服务 ==========
+  python-app:
+    build: ./python
+    container_name: python-app
+    ports:
+      - "5000:5000"
+    environment:
+      - DASHSCOPE_API_KEY=sk-05bb00bb8ec946c09a9a9ae7d6af9744
+    restart: unless-stopped
+
+  # ========== Vue 前端 (Nginx) ==========
+  vue-app:
+    build: ./frontend
+    container_name: vue-app
+    ports:
+      - "80:80"
+      - "443:443"
+ # 添加这些挂载（关键！）
+    volumes:
+      # 1. 头像目录 - 和java-app一样的挂载
+      - ./uploads/avatar:/usr/local/avatar
+      # 2. 商品图片目录  
+      - ./uploads/product:/usr/local/productAvatar
+      # 3. 文件上传目录
+      - ./uploads/uploadFile:/uploads/uploadFile
+    restart: unless-stopped
+    # 修复缩进：depends_on 属于 vue-app 的子节点，缩进 2 个空格（之前多了 2 个空格）
+    depends_on:
+      java-app:
+        condition: service_healthy  # 等待 Java 健康检查通过
+
+# ========== 数据卷 ==========
+volumes:
+  mysql_data:
+  redis_data:

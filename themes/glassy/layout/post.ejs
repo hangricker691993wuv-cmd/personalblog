@@ -1,0 +1,769 @@
+<% if (page.type === 'about') { %>
+    <%- page.content %>
+<% } else if (page.type === 'message') { %>
+    <article class="glassy-card post-content">
+        <header class="post-header">
+            <h1 class="post-title"><%- page.title || 'Untitled' %></h1>
+            <div class="post-meta">
+                <time datetime="<%- date_xml(page.date) %>"><%- date(page.date) %></time>
+                <% if (page.categories && page.categories.length) { %>
+                <div class="post-categories">
+                    <span>分类：</span>
+                    <% page.categories.forEach(function(category) { %>
+                    <a href="<%- url_for(category.path) %>"><%- category.name %></a>
+                    <% }); %>
+                </div>
+                <% } %>
+            </div>
+        </header>
+
+        <div class="post-body">
+            <%- page.content %>
+        </div>
+
+        <footer class="post-footer">
+            <% if (page.tags && page.tags.length) { %>
+            <div class="post-tags">
+                <span>标签：</span>
+                <% page.tags.forEach(function(tag) { %>
+                <a href="<%- url_for(tag.path) %>"><%- tag.name %></a>
+                <% }); %>
+            </div>
+            <% } %>
+        </footer>
+    </article>
+<% } else { %>
+<div class="post-layout">
+    <!-- Sidebar -->
+    <aside class="post-sidebar">
+        <!-- 公告栏 -->
+        <div class="announcement-section">
+            <h3 class="section-title">公告栏</h3>
+            <p class="announcement-text">天行健，君子以自强不息</p>
+        </div>
+
+        <!-- 片刻 -->
+        <div class="moment-section">
+            <h3 class="section-title">片刻</h3>
+            <p class="moment-text">欲买桂花同载酒，终不似，少年游</p>
+            
+            <!-- 导航链接 -->
+            <div class="about-nav-links">
+                <a href="/" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    首页
+                </a>
+                <a href="/archives" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    文章
+                </a>
+                <a href="/message" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    说说
+                </a>
+                <a href="/essays" class="nav-item">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    随笔
+                </a>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-avatar">
+                <img src="/images/avatar.jpg" alt="Sleepy Ailurus">
+            </div>
+            <h2 class="profile-name">Sleepy Ailurus</h2>
+            <p class="profile-tags">技术、编程、笔记、独立开发...</p>
+            <p class="profile-languages">Life is Fucking Move！</p>
+            
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <span class="stat-label">文章</span>
+                    <span class="stat-value"><%- site.posts.length %></span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">标签</span>
+                    <span class="stat-value"><%- site.tags.length %></span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">分类</span>
+                    <span class="stat-value"><%- site.categories.length %></span>
+                </div>
+            </div>
+            
+            <button class="follow-btn">关注我！</button>
+            
+            <div class="social-icons">
+                <a href="#" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+                    </svg>
+                </a>
+                <a href="#" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </a>
+                <a href="#" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                </a>
+                <a href="#" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 分类导航 -->
+        <% if (page.type === 'post') { %>
+        <div class="categories-card">
+            <h3 class="card-title">分类导航</h3>
+            <ul class="categories-list">
+                <li class="category-item">
+                    <a href="#" class="category-link">Java</a>
+                    <ul class="subcategory-list">
+                        <li><a href="#">Java基础</a></li>
+                        <li><a href="#">Docker</a></li>
+                        <li><a href="#">SpringCloudAlibaba</a></li>
+                        <li><a href="#">MyBatis核心知识点</a></li>
+                    </ul>
+                </li>
+                <li class="category-item">
+                    <a href="#" class="category-link">Python</a>
+                    <ul class="subcategory-list">
+                        <li><a href="#">langchain（简易）</a></li>
+                        <li><a href="#">Python基础语法</a></li>
+                        <li><a href="#">FastAPI入门知识点</a></li>
+                    </ul>
+                </li>
+                <li class="category-item">
+                    <a href="#" class="category-link">前端web技术</a>
+                    <ul class="subcategory-list">
+                        <li><a href="#">Html+Css</a></li>
+                        <li><a href="#">Vue2知识点总结</a></li>
+                        <li><a href="#">Vue3知识点总结</a></li>
+                        <li><a href="#">JavaScript（ES5/ES6）</a></li>
+                        <li><a href="#">Nginx核心知识点笔记</a></li>
+                    </ul>
+                </li>
+                <li class="category-item">
+                    <a href="#" class="category-link">数据库</a>
+                    <ul class="subcategory-list">
+                        <li><a href="#">Redis数据库</a></li>
+                        <li><a href="#">MySQL完整知识笔记</a></li>
+                    </ul>
+                </li>
+                <li class="category-item">
+                    <a href="#" class="category-link">Linux常用命令</a>
+                </li>
+                <li class="category-item">
+                    <a href="#" class="category-link">Docker部署实战</a>
+                </li>
+                <li class="category-item">
+                    <a href="#" class="category-link">Windows常用命令</a>
+                </li>
+                <li class="category-item">
+                    <a href="#" class="category-link">Git</a>
+                </li>
+            </ul>
+        </div>
+        <% } %>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="post-main">
+        <div class="post-content-wrapper">
+            <!-- 笔记内容目录 -->
+            <div class="post-toc">
+                <h3 class="toc-title">笔记目录</h3>
+                <ul class="toc-list" id="toc-list"></ul>
+            </div>
+            
+            <article class="glassy-card post-content">
+                <header class="post-header">
+                    <h1 class="post-title"><%- page.title || 'Untitled' %></h1>
+                    <div class="post-meta">
+                        <time datetime="<%- date_xml(page.date) %>"><%- date(page.date) %></time>
+                        <% if (page.categories && page.categories.length) { %>
+                        <div class="post-categories">
+                            <span>分类：</span>
+                            <% page.categories.forEach(function(category) { %>
+                            <a href="<%- url_for(category.path) %>"><%- category.name %></a>
+                            <% }); %>
+                        </div>
+                        <% } %>
+                    </div>
+                </header>
+
+                <div class="post-body">
+                    <%- page.content %>
+                </div>
+
+                <footer class="post-footer">
+                    <% if (page.tags && page.tags.length) { %>
+                    <div class="post-tags">
+                        <span>标签：</span>
+                        <% page.tags.forEach(function(tag) { %>
+                        <a href="<%- url_for(tag.path) %>"><%- tag.name %></a>
+                        <% }); %>
+                    </div>
+                    <% } %>
+                </footer>
+            </article>
+        </div>
+    </main>
+    
+    <script>
+        // 生成笔记目录
+        document.addEventListener('DOMContentLoaded', function() {
+            const tocList = document.getElementById('toc-list');
+            const headings = document.querySelectorAll('.post-body h1, .post-body h2, .post-body h3');
+            
+            if (headings.length > 0) {
+                headings.forEach((heading, index) => {
+                    const id = 'heading-' + index;
+                    heading.id = id;
+                    
+                    const li = document.createElement('li');
+                    li.className = 'toc-item toc-level-' + heading.tagName.toLowerCase();
+                    
+                    const a = document.createElement('a');
+                    a.href = '#' + id;
+                    a.textContent = heading.textContent;
+                    a.className = 'toc-link';
+                    
+                    li.appendChild(a);
+                    tocList.appendChild(li);
+                });
+            } else {
+                tocList.innerHTML = '<li class="toc-empty">暂无目录</li>';
+            }
+        });
+    </script>
+</div>
+
+<style>
+.post-layout {
+  display: flex;
+  gap: 30px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.post-sidebar {
+  flex: 0 0 250px;
+  margin-left: -200px;
+  position: sticky;
+  top: 100px;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.post-main {
+  flex: 1;
+  width: 1100px;
+  margin: 0 auto;
+}
+
+/* 笔记内容目录样式 */
+.post-content-wrapper {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  flex-direction: row-reverse;
+}
+
+.post-toc {
+  flex: 0 0 200px;
+  position: sticky;
+  top: 120px;
+  align-self: flex-start;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: var(--glass-shadow);
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+}
+
+/* 美化滚动条 */
+.post-toc::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.post-toc::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+.post-toc::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+
+.post-toc::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 水平滚动条 */
+.post-toc::-webkit-scrollbar-horizontal {
+  height: 6px;
+}
+
+.post-toc::-webkit-scrollbar-track-horizontal {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+.post-toc::-webkit-scrollbar-thumb-horizontal {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+
+.post-toc::-webkit-scrollbar-thumb-horizontal:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.toc-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 10px;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.toc-item {
+  margin-bottom: 8px;
+  padding-left: 10px;
+}
+
+.toc-level-h1 {
+  font-weight: 600;
+  padding-left: 0;
+}
+
+.toc-level-h2 {
+  font-weight: 500;
+  padding-left: 15px;
+  font-size: 0.95rem;
+}
+
+.toc-level-h3 {
+  font-weight: 400;
+  padding-left: 30px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.toc-link {
+  color: var(--text-main);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: block;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.toc-link:hover {
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+}
+
+.toc-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 10px 0;
+  text-align: center;
+}
+
+.post-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 公告栏和片刻样式 */
+.announcement-section,
+.moment-section {
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--text-main);
+}
+
+.announcement-text,
+.moment-text {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.moment-text {
+  margin-bottom: 20px;
+}
+
+/* 导航链接 */
+.about-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.nav-item:hover {
+  color: var(--accent);
+}
+
+.profile-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+  padding: 30px;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 20px;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.profile-tags {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.profile-languages {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.follow-btn {
+  background: linear-gradient(90deg, var(--accent), #00b8d4);
+  color: #000;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.follow-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 229, 255, 0.4);
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-main);
+  transition: all 0.3s ease;
+  border: 1px solid var(--glass-border);
+  text-decoration: none;
+}
+
+.social-icon:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--accent);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
+}
+
+.post-content {
+  padding: 40px;
+  margin: 0 auto;
+  max-width: 870px;
+  width: 100%;
+}
+
+.post-header {
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 20px;
+}
+
+.post-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #7b8de6, #00e5ff, #7b8de6);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s ease-in-out infinite;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.post-categories {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.post-categories a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.post-categories a:hover {
+  text-decoration: underline;
+}
+
+.post-body {
+  line-height: 1.8;
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.post-body p {
+  margin-bottom: 20px;
+}
+
+.post-body h1,
+.post-body h2,
+.post-body h3,
+.post-body h4,
+.post-body h5,
+.post-body h6 {
+  margin: 30px 0 15px 0;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.post-body a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.post-body a:hover {
+  text-decoration: underline;
+}
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.post-footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.post-tags a {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 1px solid var(--glass-border);
+}
+
+.post-tags a:hover {
+  background: var(--accent);
+  color: #000;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 992px) {
+  .post-layout {
+    flex-direction: column;
+  }
+  
+  .post-sidebar {
+    flex: none;
+    position: static;
+  }
+  
+  .post-content-wrapper {
+    flex-direction: column;
+  }
+  
+  .post-toc {
+    flex: none;
+    position: static;
+    max-height: none;
+    margin-bottom: 20px;
+    order: -1;
+  }
+  
+  .profile-card {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .post-content {
+    padding: 25px;
+  }
+  
+  .post-title {
+    font-size: 2rem;
+  }
+  
+  .post-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .profile-stats {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .stat-item {
+    padding: 10px;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  
+  .stat-item:last-child {
+    border-bottom: none;
+  }
+}
+</style>
+<% } %>
