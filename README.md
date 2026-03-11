@@ -124,16 +124,6 @@ hexo new page "页面名称"
 
 在 `source/friends/index.md` 中添加友链信息。
 
-## 部署
-
-### 部署到 Gitee
-
-```bash
-pnpm deploy
-# 或
-hexo deploy
-```
-
 ## 主题自定义
 
 ### CSS 样式
