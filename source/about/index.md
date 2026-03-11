@@ -486,7 +486,7 @@ type: about
         <span class="stat-value" id="sidebar-tag-count"></span>
       </div>
     </div>
-    <button class="follow-btn">关注我！</button>
+    <a href="https://github.com/hangricker691993wuv-cmd/personalblog#" class="follow-btn" target="_blank">关注我！</a>
     <div class="social-icons">
       <a href="https://github.com/hangricker691993wuv-cmd/blog" target="_blank" class="social-icon">
         <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
