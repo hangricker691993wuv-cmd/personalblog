@@ -479,7 +479,7 @@ type: "message"
 
   init({
     el: '#waline_thread',
-    serverURL: 'https://ailurus.icu/',
+    serverURL: 'https://my-personal-demo-waline.vercel.app/',
     placeholder: '写下你的评论...',
     avatar: 'mp',
     pageSize: 10,
